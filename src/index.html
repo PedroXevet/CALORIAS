@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Balança</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<main>
+  <header>BALANÇA·KCAL <i class="led"></i></header>
+  <div class="lcd" id="visor">
+    <div class="linha"><button id="ant" aria-label="Dia anterior">◀</button><span id="rotdia"></span><button id="prox" aria-label="Próximo dia">▶</button></div>
+    <div class="linha"><b id="kcal" class="grande">0</b><span id="resta"></span></div>
+    <div class="seg" id="barra"></div>
+    <div class="macros" id="macros"></div>
+  </div>
+
+  <div data-tela="hoje"><div id="refeicoes" class="pilha"></div></div>
+
+  <div data-tela="falar" hidden>
+    <div id="conversa"><div class="balao app">Toque no microfone e diga o que comeu, com o peso.
+Também entendo "quanto falta?" e "apagar o último".</div></div>
+    <div class="linha centro"><button class="tecla" data-codigo>▮▯▮ CÓDIGO</button><button id="mic" aria-label="Falar">FALAR</button><label class="chave"><input type="checkbox" id="emvoz" checked>responder em voz</label></div>
+    <form id="envio" class="linha"><input id="texto" placeholder="ou escreva aqui" autocomplete="off"><button class="tecla principal">OK</button></form>
+  </div>
+
+  <div data-tela="graficos" hidden><div class="pilha"><select id="periodo"><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><div id="graficos" class="pilha"></div></div></div>
+
+  <div data-tela="alimentos" hidden><div class="pilha">
+    <button class="tecla principal larga" data-codigo>LER CÓDIGO DE BARRAS</button>
+    <button class="tecla larga" id="novo">CADASTRAR ALIMENTO</button>
+    <section><input id="q" placeholder="buscar: mandioca, pão, queijo…"><div id="res" class="resultados"></div></section>
+  </div></div>
+
+  <div data-tela="perfil" hidden><div class="pilha">
+    <section><h2>Cálculo supremo</h2>
+      <div class="dupla">
+        <label>Sexo biológico<select id="sexo"><option value="m">Masculino</option><option value="f">Feminino</option></select></label>
+        <label>Idade<input id="idade" type="number" inputmode="numeric"></label>
+        <label>Peso (kg)<input id="kg" type="number" inputmode="decimal"></label>
+        <label>Altura (cm)<input id="cm" type="number" inputmode="numeric"></label>
+      </div>
+      <label>Atividade<select id="atividade"><option value="1.2">Parado</option><option value="1.375">Leve (1 a 3 treinos/semana)</option><option value="1.55">Moderado (3 a 5)</option><option value="1.725">Intenso (6 a 7)</option><option value="1.9">Muito intenso</option></select></label>
+      <label>Plano<select id="plano"><option value="perder">Emagrecer</option><option value="manter">Manter o peso</option><option value="ganhar">Ganhar peso</option></select></label>
+      <button class="tecla principal larga" id="calc">CALCULAR E SALVAR</button>
+      <div id="resultado"></div>
+      <p class="nota">Estimativa pela fórmula de Mifflin-St Jeor. Gestantes, lactantes, menores de idade e quem tem problema de saúde devem confirmar com médico ou nutricionista.</p>
+    </section>
+    <section><h2>Problemas?</h2><button class="tecla larga" id="verlog">VER REGISTRO (LOGS)</button></section>
+    <section><h2>Conta e nuvem</h2><div id="conta" class="pilha"></div></section>
+  </div></div>
+</main>
+<nav><button data-ir="hoje">HOJE</button><button data-ir="falar">FALAR</button><button data-ir="graficos">GRÁFICOS</button><button data-ir="alimentos">COMIDAS</button><button data-ir="perfil">PERFIL</button></nav>
+<div id="folha" hidden></div>
+<div id="aviso" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>

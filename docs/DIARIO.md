@@ -1,5 +1,13 @@
 # Diário do projeto (mais novo em cima)
 
+## 2026-12-29 (4): projeto no GitHub
+**Pedido:** subir o projeto e trabalhar por pull request.
+**Feito:** envio inicial direto na `main` (o repositório estava vazio). Daqui em diante, pull requests.
+**Testado:** o workflow `APK` compilou com sucesso no GitHub; o APK fica em Actions > execução > Artifacts.
+**Atenção:** em 29/12 o repositório estava **público**; o Pedro quer privado.
+O APK do GitHub é assinado com outra chave de teste que a do PC dele, e pode exigir desinstalar antes.
+**Próximo:** ver o registro (logs) do celular; água, alimentos recentes e "copiar ontem".
+
 ## 2026-12-29 (3): registro, cadastro e medidas caseiras
 **Pedido:** página de logs para enviar quando der erro; cadastro por código de barras só pedia peso
 (ele quer informar kcal por grama); não entendia "meia xícara de chá de camomila do Mate Leão";
@@ -12,7 +20,7 @@ repositório no GitHub com diário para outra IA continuar.
 - Medidas caseiras (xícara, copo, colher, gole, "um pouco"), chás, café, água, refrigerante, açúcar.
 - O app agora diz POR QUE a IA não foi usada (antes, sem login, falhava calado).
 - Prompt da função `ia` melhorado: **precisa publicar a função de novo no Supabase**.
-- Workflow do GitHub para compilar o APK (ainda nunca rodou).
+- Workflow do GitHub para compilar o APK.
 
 **Testado:** frases de exemplo, cadastro e logs num navegador.
 **Não testado:** APK novo, voz e leitor no celular, Supabase real, IA, workflow.

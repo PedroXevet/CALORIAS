@@ -17,9 +17,9 @@ export const BASE=[
 
 const COMUM={arroz:'Arroz, tipo 1, cozido',feijao:'Feijão, carioca, cozido',frango:'Frango, peito, sem pele, grelhado','frango grelhado':'Frango, peito, sem pele, grelhado',ovo:'Ovo, de galinha, inteiro, cozido/10minutos',pao:'Pão, trigo, francês','pao frances':'Pão, trigo, francês',banana:'Banana, prata, crua',leite:'Leite, de vaca, integral, líquido',
   cafe:'Café coado, sem açúcar',cha:'Chá (hortelã, cidreira, verde etc.), sem açúcar','cha camomila':'Chá de camomila, sem açúcar','cha mate':'Chá mate, pronto, sem açúcar',mate:'Chá mate, pronto, sem açúcar',agua:'Água',acucar:'Açúcar refinado','refrigerante zero':'Refrigerante zero',refrigerante:'Refrigerante de cola','coca cola':'Refrigerante de cola'};
-const UNIDADE={ovo:50,banana:80,pao:50,'pao frances':50,maca:130,laranja:140};
+export const UNIDADE={ovo:50,banana:80,pao:50,'pao frances':50,maca:130,laranja:140};
 /* gramas (ou ml) de cada medida caseira; são aproximações */
-const MEDIDA={'xicara':200,'xicara cha':200,'xicara cafe':50,'copo':200,'copo americano':190,'caneca':300,'lata':350,'garrafa':500,'gole':30,
+export const MEDIDA={'xicara':200,'xicara cha':200,'xicara cafe':50,'copo':200,'copo americano':190,'caneca':300,'lata':350,'garrafa':500,'gole':30,
   'colher':15,'colher sopa':15,'colher sobremesa':10,'colher cha':5,'colher cafe':2.5,'concha':140,'escumadeira':90,'fatia':25,'prato':350,'scoop':30,'dose':30,'file':120,'punhado':30,'pedaco':50};
 const BEBIDA=/^(cha|mate|cafe|agua|suco|leite|refrigerante|coca)\b/;
 const PLURAL={paes:'pao',franceses:'frances',frances:'frances',acucar:'acucar'};
@@ -87,4 +87,36 @@ export function calcular(f){
   const p=Math.round(ref*(plano==='manter'?1.6:1.8)),g=Math.round(Math.max(ref*.8,kcal*.25/9));
   return {kcal:Math.round(kcal/10)*10,p,g,c:Math.max(0,Math.round((kcal-p*4-g*9)/4)),gasto:Math.round(gasto),tmb:Math.round(tmb),imc:Math.round(imc*10)/10,
     agua:Math.round(kg*35/100)/10,nota};
+}
+
+/* meta do dia com ciclagem: dias altos ganham pct%, os outros perdem o bastante para a semana fechar igual */
+export function metaDoDia(meta,config,dia){
+  if(!meta)return null;
+  const altos=config?.diasAltos||[],pct=(config?.extraPct||0)/100;
+  if(!altos.length||altos.length>=7||!pct)return meta;
+  const alto=altos.includes(new Date(dia+'T12:00').getDay());
+  const extra=alto?meta.kcal*pct:-meta.kcal*pct*altos.length/(7-altos.length);
+  return {...meta,kcal:Math.round(meta.kcal+extra),c:Math.max(0,Math.round(meta.c+extra/4))};
+}
+
+/* compara o peso médio desta semana com o da anterior */
+export function checkin(pesos,form,meta,hoje){
+  if(!meta||!form||meta.nota)return null;
+  const media=(de,ate)=>{const l=pesos.filter(p=>p.dia>=shift(hoje,de)&&p.dia<=shift(hoje,ate));return l.length>=2?l.reduce((s,p)=>s+ +p.kg,0)/l.length:null};
+  const agora=media(-6,0),antes=media(-13,-7);
+  if(agora==null||antes==null)return {falta:true};
+  const dif=agora-antes,piso=form.sexo==='m'?1500:1200;
+  let ajuste=0;
+  if(form.plano==='perder'&&dif>-0.1)ajuste=-150;
+  else if(form.plano==='perder'&&dif<-agora*0.01)ajuste=150;
+  else if(form.plano==='ganhar'&&dif<0.1)ajuste=150;
+  else if(form.plano==='manter'&&Math.abs(dif)>0.5)ajuste=dif>0?-150:150;
+  const kcal=ajuste<0?Math.max(meta.kcal+ajuste,Math.min(piso,meta.kcal)):meta.kcal+ajuste;
+  return {dif:Math.round(dif*10)/10,ajuste:kcal-meta.kcal,kcal};
+}
+
+export function sequencia(dias,hoje){
+  const tem=new Set(dias);let d=tem.has(hoje)?hoje:shift(hoje,-1),n=0;
+  while(tem.has(d)){n++;d=shift(d,-1)}
+  return n;
 }

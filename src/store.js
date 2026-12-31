@@ -1,5 +1,6 @@
 /* Guarda tudo no celular primeiro; com login, sincroniza com o Supabase. */
 import {createClient} from '@supabase/supabase-js';
+import {CapacitorHttp} from '@capacitor/core';
 import {SUPABASE_URL,SUPABASE_KEY} from '../configuracao.js';
 import {BASE} from './core.js';
 import {log} from './log.js';
@@ -75,19 +76,25 @@ export async function sair(){
   await sincronizar();
   await nuvem.auth.signOut();dados=vazio();gravar();aoMudar();
 }
-/* devolve {r} com a resposta ou {motivo} dizendo por que a IA não foi usada */
+/* devolve {r} com a resposta ou {motivo} dizendo por que a IA não foi usada.
+   Usa a rede nativa do Android (CapacitorHttp): sem bloqueio de CORS e com o código de erro real. */
 export async function ia(corpo){
   const falhou=motivo=>{log('IA não usada: '+motivo);return {motivo}};
   if(!nuvem)return falhou('Supabase não configurado');
-  if(!await usuario())return falhou('entre na sua conta na aba PERFIL');
+  const {data}=await nuvem.auth.getSession();
+  if(!data.session)return falhou('entre na sua conta na aba PERFIL');
   log('IA: chamando',corpo.tipo);
-  const {data,error}=await nuvem.functions.invoke('ia',{body:corpo});
-  if(error){
-    const st=error.context?.status;let txt='';
-    try{txt=await error.context.text()}catch{}
-    log('IA: erro',(st||'')+' '+error.message+' '+txt);
-    return {motivo:st===404?'a função "ia" não foi publicada no Supabase':st===401?'o Supabase recusou o login (desligue Verify JWT na função)':st===502?'o Gemini recusou (confira GEMINI_API_KEY)':'falha na função "ia"'};
-  }
-  log('IA: resposta',data);
-  return {r:data};
+  let res;
+  try{
+    res=await CapacitorHttp.post({url:SUPABASE_URL+'/functions/v1/ia',data:corpo,connectTimeout:15000,readTimeout:90000,
+      headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+data.session.access_token}});
+  }catch(e){return falhou('não consegui falar com o Supabase ('+e.message+')')}
+  let r=res.data;
+  if(typeof r==='string'){try{r=JSON.parse(r)}catch{}}
+  if(res.status>=200&&res.status<300){log('IA: resposta',r);return {r}}
+  log('IA: erro',{status:res.status,corpo:r});
+  const st=res.status;
+  return {motivo:st===404?'a função "ia" não está publicada no Supabase (erro 404)':
+    st===401?'o Supabase recusou o login (erro 401): desligue Verify JWT na função e entre de novo':
+    r?.detalhe?'o Gemini recusou: '+r.detalhe:'erro '+st+' na função "ia"'};
 }

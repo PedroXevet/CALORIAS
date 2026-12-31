@@ -1,0 +1,18 @@
+name: Base de produtos
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/baixar-produtos.py, .github/workflows/produtos.yml]
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/baixar-produtos.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add src/produtos.json
+          git diff --cached --quiet || (git commit -m "Base de produtos brasileiros (Open Food Facts)" && git push)

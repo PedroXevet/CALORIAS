@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Balança</title><link rel="stylesheet" href="app.css"></head>
 <body>
 <main>
-  <header>BALANÇA·KCAL <i class="led"></i></header>
+  <header>BALANÇA·KCAL <span id="seq"></span><i class="led"></i></header>
   <div class="lcd" id="visor">
     <div class="linha"><button id="ant" aria-label="Dia anterior">◀</button><span id="rotdia"></span><button id="prox" aria-label="Próximo dia">▶</button></div>
     <div class="linha"><b id="kcal" class="grande">0</b><span id="resta"></span></div>
@@ -11,20 +11,24 @@
     <div class="macros" id="macros"></div>
   </div>
 
-  <div data-tela="hoje"><div id="refeicoes" class="pilha"></div></div>
+  <div data-tela="hoje" class="pilha"><section id="agua"></section><div id="refeicoes" class="pilha"></div></div>
 
   <div data-tela="falar" hidden>
     <div id="conversa"><div class="balao app">Toque no microfone e diga o que comeu, com o peso.
 Também entendo "quanto falta?" e "apagar o último".</div></div>
+    <button class="tecla larga" id="prato">FOTOGRAFAR O PRATO (IA)</button><input type="file" id="pratofile" accept="image/*" capture="environment" hidden>
     <div class="linha centro"><button class="tecla" data-codigo>▮▯▮ CÓDIGO</button><button id="mic" aria-label="Falar">FALAR</button><label class="chave"><input type="checkbox" id="emvoz" checked>responder em voz</label></div>
     <form id="envio" class="linha"><input id="texto" placeholder="ou escreva aqui" autocomplete="off"><button class="tecla principal">OK</button></form>
   </div>
 
-  <div data-tela="graficos" hidden><div class="pilha"><select id="periodo"><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><div id="graficos" class="pilha"></div></div></div>
+  <div data-tela="graficos" hidden><div class="pilha"><select id="periodo"><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><div id="graficos" class="pilha"></div><div id="evolucao" class="pilha"></div></div></div>
 
   <div data-tela="alimentos" hidden><div class="pilha">
     <button class="tecla principal larga" data-codigo>LER CÓDIGO DE BARRAS</button>
     <button class="tecla larga" id="novo">CADASTRAR ALIMENTO</button>
+    <button class="tecla larga" id="receita">CRIAR RECEITA</button>
+    <button class="tecla larga" id="combos">FAVORITOS E COMBOS</button>
+    <p class="nota" id="qtd"></p>
     <section><input id="q" placeholder="buscar: mandioca, pão, queijo…"><div id="res" class="resultados"></div></section>
   </div></div>
 
@@ -42,7 +46,8 @@ Também entendo "quanto falta?" e "apagar o último".</div></div>
       <div id="resultado"></div>
       <p class="nota">Estimativa pela fórmula de Mifflin-St Jeor. Gestantes, lactantes, menores de idade e quem tem problema de saúde devem confirmar com médico ou nutricionista.</p>
     </section>
-    <section><h2>Problemas?</h2><button class="tecla larga" id="verlog">VER REGISTRO (LOGS)</button></section>
+    <section id="opcoes"></section>
+    <section><h2>Problemas?</h2><button class="tecla larga" id="testaia">TESTAR A IA</button><button class="tecla larga" id="verlog">VER REGISTRO (LOGS)</button></section>
     <section><h2>Conta e nuvem</h2><div id="conta" class="pilha"></div></section>
   </div></div>
 </main>

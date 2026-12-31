@@ -4,28 +4,28 @@
 ## Fase 1: básico excelente
 - [x] TMB e gasto diário, metas para déficit, manutenção e superávit
 - [~] Macros com barras (falta mostrar em %)
-- [~] Diário por refeição (falta refeição personalizada)
+- [x] Diário por refeição (refeições extras em PERFIL > Ajustes)
 - [~] Base brasileira: TACO pronta, TBCA falta (ver licença antes)
 - [~] Medidas caseiras: valores gerais; falta medida por alimento (tabela `food_portions`)
-- [ ] Água: botões +250 e +500 ml, meta pelo peso
+- [x] Água: botões +250 e +500 ml, meta pelo peso
 
 ## Fase 2: agilidade
 - [x] Código de barras
-- [ ] Copiar ontem, favoritos e combos
-- [ ] Receitas com rendimento em porções
-- [ ] 10 alimentos recentes no topo da busca
+- [x] Copiar ontem, favoritos e combos
+- [x] Receitas com rendimento em porções
+- [x] 10 alimentos recentes no topo da busca
 
 ## Fase 3: inteligência
 - [~] Voz e texto livre com IA (conferir no celular)
-- [ ] Foto do prato, com ajuste dos gramas antes de confirmar
-- [ ] Check-in semanal que recalibra a meta pelo peso
-- [ ] Ciclagem de calorias mantendo a média da semana
+- [x] Foto do prato, com ajuste dos gramas antes de confirmar
+- [x] Check-in semanal que recalibra a meta pelo peso
+- [x] Ciclagem de calorias mantendo a média da semana
 - [ ] Health Connect (opção de não somar o gasto do exercício)
 
 ## Fase 4: engajamento
-- [ ] Sequência de dias (streak)
-- [~] Gráficos: peso e calorias prontos; faltam medidas (cintura, quadril, braço) e média semanal
-- [ ] Lembretes só quando esquecer uma refeição habitual
+- [x] Sequência de dias (streak)
+- [x] Gráficos: peso e calorias prontos; medidas do corpo e média semanal também
+- [x] Lembretes só quando esquecer uma refeição habitual
 
 ## Arquitetura de banco que ele sugeriu
 Hoje existem: `alimentos`, `refeicoes`, `meus_alimentos`, `pesos`, `perfil` (nomes em português).

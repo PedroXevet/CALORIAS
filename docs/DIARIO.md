@@ -1,5 +1,22 @@
 # Diário do projeto (mais novo em cima)
 
+## 2026-12-30: IA, base de produtos e pendências
+**Pedido:** foto com IA não funciona; código de barras acha poucos alimentos; aumentar muito a base; resolver as pendências.
+**Registro do celular:** login e sincronização ok; a chamada da função `ia` falhava antes de chegar
+("Failed to send a request"). Causa provável: função não publicada (não confirmado).
+
+**Feito**
+- IA chamada pela rede nativa, com o erro real na tela; PERFIL > TESTAR A IA; CORS da função completo.
+  **Precisa publicar a função `ia` de novo** (também ganhou a foto do prato).
+- Base de produtos brasileiros do Open Food Facts (ODbL): `scripts/baixar-produtos.py` e workflow `Base de produtos`.
+- Água, copiar ontem, favoritos e combos, recentes, receitas, medidas caseiras na porção, foto do prato,
+  refeições extras, ciclagem de calorias, check-in semanal, medidas do corpo, média semanal, sequência, lembretes.
+- Tudo novo é salvo na tabela `perfil`: não precisa rodar SQL.
+
+**Testado:** telas num navegador, sem Supabase e com um produto de exemplo.
+**Não testado:** celular, IA, foto, lembretes.
+**Falta:** Health Connect, TBCA (depende de licença), % de macros, medidas específicas por alimento da TACO.
+
 ## 2026-12-29 (4): projeto no GitHub
 **Pedido:** subir o projeto e trabalhar por pull request.
 **Feito:** envio inicial direto na `main` (o repositório estava vazio). Daqui em diante, pull requests.

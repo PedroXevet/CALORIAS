@@ -13,7 +13,9 @@
   refeições extras, ciclagem de calorias, check-in semanal, medidas do corpo, média semanal, sequência, lembretes.
 - Tudo novo é salvo na tabela `perfil`: não precisa rodar SQL.
 
-**Testado:** telas num navegador, sem Supabase e com um produto de exemplo.
+**Base gerada:** 31.722 produtos. Os 7 códigos não achados no registro também não estão nela
+(para esses, fotografar o rótulo).
+**Testado:** telas num navegador, sem Supabase e com um produto de exemplo. O APK compilou no GitHub.
 **Não testado:** celular, IA, foto, lembretes.
 **Falta:** Health Connect, TBCA (depende de licença), % de macros, medidas específicas por alimento da TACO.
 

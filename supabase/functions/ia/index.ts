@@ -1,7 +1,8 @@
 // Função "ia": guarda a chave do Gemini no servidor (ela nunca vai dentro do app).
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-api-version, x-region, traceparent, tracestate, baggage",
 };
 const responder = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { ...CORS, "Content-Type": "application/json" } });
@@ -20,6 +21,11 @@ Deno.serve(async (req) => {
     if (tipo === "rotulo") {
       partes = [
         { text: 'Leia a tabela nutricional da foto e converta para 100 g (ou 100 ml). Responda só JSON: {"legivel":boolean,"nome":string,"kcal":number,"p":number,"c":number,"g":number}' },
+        { inline_data: { mime_type: "image/jpeg", data: imagem } },
+      ];
+    } else if (tipo === "prato") {
+      partes = [
+        { text: 'Foto de um prato de comida brasileira. Estime cada alimento visível e o peso em gramas. Responda só JSON: {"itens":[{"nome":string,"gramas":number,"por100":{"kcal":number,"p":number,"c":number,"g":number}}]}. Se não houver comida, itens vazio.' },
         { inline_data: { mime_type: "image/jpeg", data: imagem } },
       ];
     } else {
@@ -41,8 +47,11 @@ Regras: use o id só se for realmente o mesmo alimento; se não estiver na base,
       body: JSON.stringify({ contents: [{ parts: partes }], generationConfig: { responseMimeType: "application/json" } }),
     });
     if (!r.ok) {
-      console.error(r.status, await r.text());
-      return responder({ erro: "IA indisponível" }, 502);
+      const texto = await r.text();
+      console.error(r.status, texto);
+      let msg = texto;
+      try { msg = JSON.parse(texto).error.message; } catch { /* texto puro */ }
+      return responder({ erro: "IA indisponível", detalhe: `${r.status} ${msg}`.slice(0, 300) }, 502);
     }
     const saida = await r.json();
     return responder(JSON.parse(saida.candidates[0].content.parts.map((p: { text?: string }) => p.text ?? "").join("")));

@@ -56,3 +56,5 @@ svg rect{fill:var(--ink)}svg rect.alto{fill:var(--accent)}
 svg text{fill:var(--dim);font:14px 'VT323',monospace}
 svg .eixo{stroke:var(--edge)}svg .alvo{stroke:var(--accent);stroke-dasharray:5 3}
 svg polyline{fill:none;stroke:var(--ink);stroke-width:2}
+#seq{margin-left:auto;margin-right:10px;font-size:18px}
+.marcas{display:flex;flex-wrap:wrap;gap:6px}.marcas label{flex-direction:row;align-items:center;color:var(--ink)}

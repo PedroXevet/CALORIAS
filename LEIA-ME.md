@@ -33,6 +33,10 @@ e lê código de barras. Com o Supabase você ganha a IA e o backup na nuvem.
    (Authentication > Sign In / Providers), para ninguém mais usar sua IA.
 3. Aba **FALAR**: toque no botão redondo e diga "almocei 150 gramas de arroz e 2 ovos".
 
+## Se a IA ou a foto não funcionar
+Aba **PERFIL** > **TESTAR A IA**. O aviso diz o motivo.
+Se for "não está publicada", faça o passo 2: a função tem que se chamar exatamente `ia`.
+
 ## Onde estão os alimentos
 - Dentro do app: tabela TACO (funciona sem internet) e os seus cadastros.
 - Produtos com código de barras: Open Food Facts (base colaborativa, confira com o rótulo).
